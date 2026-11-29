@@ -566,7 +566,7 @@ if (Q.get('hero') === 'photo') {
   if (supportsView) return;
   root.classList.add('hero-scrub');
   const figure = hero.querySelector('.hero__reveal');
-  const narrow = matchMedia('(max-width: 1040px)');
+  const narrow = matchMedia('(max-width: 767px)');
   let frame = 0;
   const apply = () => {
     frame = 0;
@@ -574,11 +574,9 @@ if (Q.get('hero') === 'photo') {
     let p = 0;
     if (narrow.matches && figure) {
       const top = figure.getBoundingClientRect().top;
-      p = (vh * 0.92 - top) / (vh * 0.42);
+      p = (vh * 0.7 - top) / (vh * 0.55);
     } else {
-      const start = hero.offsetTop;
-      const end = start + hero.offsetHeight - vh;
-      p = (window.scrollY - start) / Math.max(1, end - start);
+      p = window.scrollY / 96;
     }
     hero.style.setProperty('--hero-p', String(Math.min(1, Math.max(0, p))));
   };

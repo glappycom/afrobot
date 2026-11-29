@@ -314,68 +314,43 @@ footer a.foot-donate:hover{background:var(--acc-dark);color:#fff}
 .to-top svg{display:block}
 .pagehero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;z-index:0}
 
-/* Hero clip reveal. Base layout is static (still, caption, placeholder). Scroll-driven clip upgrades it. */
+/* Hero reveal stays in the right column. The still only widens inside that column. */
 .hero--reveal{background:#0E2747}
 .hero--reveal:after{content:none}
-.hero--reveal .w{padding-bottom:0}
-.hero--reveal .hero__caption{position:relative;z-index:1;width:min(46ch,calc(100% - 48px));margin:18px 0 28px;margin-left:max(24px,calc((100% - 1200px) / 2));max-width:46ch;font-size:15px;line-height:1.45;color:#DCE3EC}
-.hero--reveal .hero__reveal{position:absolute;z-index:0;top:128px;right:max(24px,calc((100% - 1200px) / 2));width:min(300px,24vw);margin:0}
-.hero--reveal .hero__window{position:relative;display:flex;flex-direction:column;min-height:0}
-.hero--reveal .hero__still{position:relative;display:block;height:min(46vh,420px);overflow:hidden;background:#163A66}
-.hero--reveal .hero__still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
-.hero--reveal .hero__wash{display:none}
-.hero--reveal .hero__job{margin:0;max-width:36ch;font-size:16px;line-height:1.45;font-weight:650;color:#fff;background:#163A66;border-top:3px solid var(--acc);padding:14px 16px 16px}
-@media (min-width:1041px){
-  .hero--reveal{min-height:max(720px,calc(100svh + 160px))}
+.hero--reveal .w{display:grid;grid-template-columns:minmax(0,max-content) min(280px,34%);justify-content:start;column-gap:36px;align-items:start;padding-bottom:40px}
+.hero--reveal .hero__copy{grid-column:1;grid-row:1;min-width:0;max-width:680px}
+.hero--reveal .hero__reveal{grid-column:2;grid-row:1 / span 2;align-self:start;width:100%;max-width:280px;margin:0}
+.hero--reveal .hero__caption{grid-column:1;grid-row:2;position:relative;z-index:1;width:auto;max-width:46ch;margin:16px 0 0;font-size:15px;line-height:1.45;color:#DCE3EC}
+.hero--reveal .hero__window{position:relative;width:100%;margin-left:0;margin-right:auto}
+.hero--reveal .hero__still{display:block;aspect-ratio:360/340;background:#0E2747}
+.hero--reveal .hero__still img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.hero--reveal .hero__job{margin:8px 0 0;max-width:none;font-size:12px;line-height:1.35;font-weight:650;color:#fff;background:transparent;border-top:2px solid var(--acc);padding:6px 0 0}
+@media (min-resolution:2dppx){
+  .hero--reveal .w{grid-template-columns:minmax(0,max-content) min(225px,30%)}
+  .hero--reveal .hero__reveal{max-width:225px}
 }
-@media (max-width:1040px){
-  .hero--reveal .hero__reveal{position:relative;top:auto;right:auto;width:auto;margin:12px 0 0}
-  .hero--reveal .hero__still{height:auto;aspect-ratio:640/627;max-height:420px}
+@media (max-width:767px){
+  .hero--reveal .w{display:flex;flex-direction:column;align-items:stretch;padding-bottom:28px}
+  .hero--reveal .hero__reveal{width:min(100%,280px);max-width:280px;margin:16px auto 0}
+  .hero--reveal .hero__caption{width:min(100%,280px);max-width:280px;margin:8px auto 0}
 }
-@media (max-width:640px){
-  .hero--reveal .w{padding-top:56px}
-  .hero--reveal .hero__caption{width:calc(100% - 64px);margin-left:32px;margin-right:32px}
+@media (max-width:767px) and (min-resolution:2dppx){
+  .hero--reveal .hero__reveal,.hero--reveal .hero__caption{width:min(100%,225px);max-width:225px}
 }
-@keyframes hero-open{from{inset:12% 8.3% 49% 71%}to{inset:0 0 0 0}}
-@keyframes hero-open-sm{from{inset:0 20% 0 20%}to{inset:0 0 0 0}}
-@keyframes hero-wash{from{opacity:0}18%{opacity:0}to{opacity:1}}
-@keyframes hero-job{from{opacity:0}18%{opacity:0}42%{opacity:1}to{opacity:1}}
+@keyframes hero-open{from{width:78%}to{width:100%}}
 @media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    html:not(.hero-static) .hero--reveal{view-timeline-name:--hero-view;view-timeline-axis:block}
-    html:not(.hero-static) .hero--reveal .hero__reveal{inset:0;top:0;right:0;bottom:0;left:0;width:auto;height:auto;display:block}
-    html:not(.hero-static) .hero--reveal .hero__window{position:absolute;overflow:hidden;display:block;animation:hero-open linear both;animation-timeline:--hero-view;animation-range:contain 0% contain 58%}
-    html:not(.hero-static) .hero--reveal .hero__still{position:absolute;inset:0;height:auto;max-height:none;aspect-ratio:auto}
-    html:not(.hero-static) .hero--reveal .hero__wash{display:block;position:absolute;inset:0;background:#0E2747;animation:hero-wash linear both;animation-timeline:--hero-view;animation-range:contain 0% contain 58%}
-    html:not(.hero-static) .hero--reveal .hero__job{position:absolute;right:max(24px,calc((100% - 1200px) / 2));bottom:12%;left:auto;width:min(320px,34vw);margin:0;animation:hero-job linear both;animation-timeline:--hero-view;animation-range:contain 0% contain 58%}
-    html:not(.hero-static) .hero--reveal:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,20,38,.94) 0%,rgba(8,20,38,.9) 42%,rgba(8,20,38,.72) 56%,rgba(8,20,38,0) 72%)}
+  @supports (animation-timeline:scroll()){
+    html:not(.hero-static) .hero--reveal .hero__window{animation:hero-open linear both;animation-timeline:scroll(root block);animation-range:0px 96px}
   }
   @supports (animation-timeline:view()){
-    @media (max-width:1040px){
-      html:not(.hero-static) .hero--reveal{view-timeline-name:none}
-      html:not(.hero-static) .hero--reveal:before{content:none}
-      html:not(.hero-static) .hero--reveal .hero__reveal{position:relative;inset:auto;width:auto;height:min(420px,88vw);margin:12px 0 0;view-timeline-name:--hero-view;view-timeline-axis:block}
-      html:not(.hero-static) .hero--reveal .hero__window,
-      html:not(.hero-static) .hero--reveal .hero__wash,
-      html:not(.hero-static) .hero--reveal .hero__job{animation-range:contain 0% contain 42%}
-      html:not(.hero-static) .hero--reveal .hero__window{animation-name:hero-open-sm}
-      html:not(.hero-static) .hero--reveal .hero__job{left:16px;right:16px;bottom:16px;width:auto;max-width:none}
+    @media (max-width:767px){
+      html:not(.hero-static) .hero--reveal .hero__reveal{view-timeline-name:--hero-view;view-timeline-axis:block}
+      html:not(.hero-static) .hero--reveal .hero__window{animation-timeline:--hero-view;animation-range:contain 0% contain 80%}
     }
   }
   html.hero-scrub{--hero-p:0}
-  html.hero-scrub .hero--reveal .hero__reveal{inset:0;top:0;right:0;bottom:0;left:0;width:auto;height:auto;display:block}
-  html.hero-scrub .hero--reveal .hero__window{position:absolute;overflow:hidden;display:block;animation:none!important;inset:calc(12% * (1 - var(--hero-p))) calc(8.3% * (1 - var(--hero-p))) calc(49% * (1 - var(--hero-p))) calc(71% * (1 - var(--hero-p)))}
-  html.hero-scrub .hero--reveal .hero__still{position:absolute;inset:0;height:auto;max-height:none;aspect-ratio:auto}
-  html.hero-scrub .hero--reveal .hero__wash{display:block;position:absolute;inset:0;background:#0E2747;opacity:clamp(0,calc((var(--hero-p) - 0.18) / 0.82),1)}
-  html.hero-scrub .hero--reveal .hero__job{position:absolute;right:max(24px,calc((100% - 1200px) / 2));bottom:12%;left:auto;width:min(320px,34vw);margin:0;animation:none!important;opacity:clamp(0,calc((var(--hero-p) - 0.3) / 0.25),1)}
-  @media (max-width:1040px){
-    html.hero-scrub .hero--reveal .hero__reveal{position:relative;inset:auto;width:auto;height:min(420px,88vw);margin:12px 0 0}
-    html.hero-scrub .hero--reveal .hero__window{inset:0 calc(20% * (1 - var(--hero-p))) 0 calc(20% * (1 - var(--hero-p)))}
-    html.hero-scrub .hero--reveal .hero__job{left:16px;right:16px;bottom:16px;width:auto;max-width:none}
-  }
+  html.hero-scrub .hero--reveal .hero__window{width:calc(78% + 22% * var(--hero-p));animation:none!important}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero--reveal .hero__window,.hero--reveal .hero__wash,.hero--reveal .hero__job{animation:none}
-  .hero--reveal .hero__job{opacity:1}
-  .hero--reveal .hero__wash{display:none}
+  .hero--reveal .hero__window{animation:none;width:100%}
 }
