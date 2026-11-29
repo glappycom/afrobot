@@ -31,7 +31,22 @@
 <meta name="twitter:image" content="https://afrobot.org/assets/og-card-v3.png">
 <meta name="twitter:image:alt" content="AfroBot. Children building robots and AI in Africa and North America.">
 <link rel="preload" href="fonts/PublicSans-VF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/photos/bamenda-circuit-team.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/hero-robot-still-640.avif" type="image/avif" imagesrcset="assets/photos/hero-robot-still-320.avif 320w, assets/photos/hero-robot-still-640.avif 640w" imagesizes="100vw" fetchpriority="high">
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    if (/[?&]hero=static(?:&|$)/.test(location.search) || /[?&]static(?:&|=|$)/.test(location.search)) {
+      root.classList.add('hero-static');
+      return;
+    }
+  } catch (err) { return; }
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!CSS.supports('animation-timeline', 'view()')) root.classList.add('hero-scrub');
+  } catch (err) {}
+})();
+</script>
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -39,10 +54,24 @@
 <div class="util"><div class="w"><a href="/events#stories">News</a><a href="/events">Events</a><a href="/contact">Contact</a><a href="/child-safety">Child safety</a></div></div>
 <nav><div class="w"><a href="/" aria-label="AfroBot home"><img src="assets/logo-afrobot-navy.svg" alt="AfroBot"></a><button type="button" class="nav-btn" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i><i></i></button><ul id="site-nav"><li><a href="/programs">Programs</a></li><li><a href="/community">Get Involved</a></li><li><a href="/partners">Partners &amp; Sponsors</a></li><li><a href="/impact">Impact</a></li><li><a href="/our-why">Our Why</a></li><li><a href="/about">About</a></li><li class="nav-donate"><a class="btn b1" href="/partners">Donate</a></li></ul><a class="btn b1" href="/partners">Donate</a></div></nav>
 <main id="main">
-<div class="hero"><picture class="hero__bg"><source type="image/avif" srcset="assets/photos/bamenda-circuit-team.avif" sizes="100vw"><source type="image/webp" srcset="assets/photos/bamenda-circuit-team.webp 2000w" sizes="100vw"><img src="assets/photos/bamenda-circuit-team.jpg" srcset="assets/photos/bamenda-circuit-team.jpg 2000w" sizes="100vw" alt="Students wiring a circuit together during a build in Africa" width="2000" height="1500" fetchpriority="high" decoding="async"></picture><div class="w"><div class="eyb">Youth robotics &amp; AI<span class="eyb-br">Africa and North America</span></div>
+<div class="hero hero--reveal"><div class="w"><div class="eyb">Youth robotics &amp; AI<span class="eyb-br">Africa and North America</span></div>
 <h1>AfroBot is a platform for the African dream.</h1>
 <p>Hands-on AI and robotics for young people with limited access.</p>
-<a class="btn b3" href="/programs">Explore AfroBot</a><a class="btn b2" href="#involve">Get involved</a><a class="btn b2 watch" id="watch-open" href="/usa" aria-haspopup="dialog" aria-controls="watch-dialog"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6L13.2 8 5 3.2z" fill="currentColor"/></svg>Watch</a></div></div>
+<a class="btn b3" href="/programs">Explore AfroBot</a><a class="btn b2" href="#involve">Get involved</a><a class="btn b2 watch" id="watch-open" href="/usa" aria-haspopup="dialog" aria-controls="watch-dialog"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6L13.2 8 5 3.2z" fill="currentColor"/></svg>Watch</a>
+</div>
+<figure class="hero__reveal">
+<div class="hero__window">
+<picture class="hero__still">
+<source type="image/avif" srcset="assets/photos/hero-robot-still-320.avif 320w, assets/photos/hero-robot-still-640.avif 640w" sizes="100vw">
+<source type="image/webp" srcset="assets/photos/hero-robot-still-320.webp 320w, assets/photos/hero-robot-still-640.webp 640w" sizes="100vw">
+<img src="assets/photos/hero-robot-still-640.jpg" srcset="assets/photos/hero-robot-still-320.jpg 320w, assets/photos/hero-robot-still-640.jpg 640w" sizes="100vw" alt="A student-built wheeled robot with a colorful frame sitting on a table" width="640" height="627" fetchpriority="high" decoding="async">
+</picture>
+<div class="hero__wash" aria-hidden="true"></div>
+<p class="hero__job">Placeholder: footage of the robot doing its job goes here</p>
+</div>
+</figure>
+<p class="hero__caption" id="hero-caption">[Placeholder caption] Students built this robot. The problem it solves in their community will be written here once that work is confirmed.</p>
+</div>
 <section id="why"><div class="w"><div class="sec"><div class="eyb">Why AfroBot</div><h2>Learning should not depend on where a student is born.</h2>
 <p class="lead">Building something teaches them to test an idea and improve it.</p>
 <p><a class="more" href="/our-why">Read our why</a></p></div></div></section>
