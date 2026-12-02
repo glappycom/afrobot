@@ -57,28 +57,34 @@ function galleryHtml(place, chapter) {
     + '<dialog class="work-lightbox"><button type="button" class="work-lightbox__close">Close</button><img alt=""><p></p></dialog></div>';
 }
 
+function videoCaption(item) {
+  const label = esc(mediaLabel(item));
+  if (!item.subtitle) return label;
+  return label + '<span class="video-card__sub">' + esc(item.subtitle) + '</span>';
+}
+
 function videoHtml(place, chapter) {
   const clips = (media.videos || []).filter((item) => item.place === place && item.consent && matchesChapter(item, chapter));
   if (!clips.length) return '';
   return clips.map((item) => {
-    const label = mediaLabel(item);
+    const label = videoCaption(item);
     if (item.kind === 'ambient') {
       const width = item.width || 1280;
       const height = item.height || 720;
       return '<figure><video class="loopclip" data-ambient controls muted loop playsinline preload="none" poster="' + esc(item.poster) + '" width="' + width + '" height="' + height + '">'
         + '<source src="' + esc(item.src) + '" type="video/mp4"></video>'
         + '<img class="clip-still" src="' + esc(item.poster) + '" alt="" width="' + width + '" height="' + height + '" loading="lazy" decoding="async">'
-        + '<figcaption>' + esc(label) + '</figcaption></figure>';
+        + '<figcaption>' + label + '</figcaption></figure>';
     }
     if (item.kind === 'file') {
       return '<figure class="work-video"><video controls playsinline preload="metadata" poster="' + esc(item.poster) + '">'
-        + '<source src="' + esc(item.src) + '" type="video/mp4"></video><figcaption>' + esc(label) + '</figcaption></figure>';
+        + '<source src="' + esc(item.src) + '" type="video/mp4"></video><figcaption>' + label + '</figcaption></figure>';
     }
     // YouTube cards stay hidden until an id is set, so a pending Dallas film is not a broken embed.
     if (!item.id) return '';
     return '<figure class="work-video"><div class="video-facade"><button type="button" class="video-play" data-video="' + esc(item.id) + '" aria-label="Play video: ' + esc(item.title) + '">'
       + '<img src="' + esc(item.poster) + '" alt="Preview image: ' + esc(item.title) + '" width="480" height="360" loading="lazy" decoding="async">'
-      + '<span class="video-play__icon" aria-hidden="true"></span></button></div><figcaption>' + esc(label) + '</figcaption></figure>';
+      + '<span class="video-play__icon" aria-hidden="true"></span></button></div><figcaption>' + label + '</figcaption></figure>';
   }).filter(Boolean).join('\n');
 }
 

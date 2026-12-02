@@ -270,6 +270,7 @@ footer a.foot-donate:hover{background:var(--acc-dark);color:#fff}
 .video-play{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;padding:0;border:0;background:#0E2747;cursor:pointer;color:inherit}
 .video-play img,.video-grid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .video-card h3,.video-grid figcaption{font-size:18px;line-height:1.35;font-weight:800;color:var(--navy);margin:10px 0 0}
+.video-card__sub{display:block;margin-top:2px;font-size:15px;font-weight:650;line-height:1.35}
 .video-play__icon{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--navy)}
 .video-play__icon:after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 18px;border-color:transparent transparent transparent #fff}
 @media (max-width:900px){

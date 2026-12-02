@@ -298,6 +298,7 @@ section.usa{padding:56px 0}
   .usa-stops{grid-template-columns:1fr}
 }
 /* Dallas gallery stays a 3:2 crop in every column count. Two columns on a phone, so 18 stills do not stack as one long column. */
+#dallas .usa-film--lead{grid-template-columns:minmax(0,960px)}
 #dallas .work-gallery{align-items:start}
 #dallas .work-gallery .work-shot picture{display:block;width:100%;aspect-ratio:3/2;overflow:hidden;background:#E6E8EA}
 #dallas .work-gallery .work-shot img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 22%}

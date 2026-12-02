@@ -478,15 +478,51 @@
     },
     {
       "kind": "youtube",
-      "id": "",
-      "poster": "",
-      "title": "AfroBot Dallas",
-      "caption": "AfroBot Dallas",
+      "id": "QuOn89s-UUQ",
+      "poster": "assets/video/posters/QuOn89s-UUQ.jpg",
+      "title": "AfroBot Dallas, 2024. Students Present Their Code",
+      "caption": "AfroBot Dallas, 2024",
+      "subtitle": "Students Present Their Code",
+      "place": "usa",
+      "chapter": "dallas-lead",
+      "year": "",
+      "consent": true
+    },
+    {
+      "kind": "youtube",
+      "id": "ukV9bw67H6s",
+      "poster": "assets/video/posters/ukV9bw67H6s.jpg",
+      "title": "AfroBot Dallas, 2024. Team Presentations",
+      "caption": "AfroBot Dallas, 2024",
+      "subtitle": "Team Presentations",
       "place": "usa",
       "chapter": "dallas-film",
       "year": "",
-      "consent": false,
-      "note": "Pending YouTube id. Set id, poster, and consent to true to publish. The facade matches McKinney 4F1Jm0-rMM0. Homepage and events story cards are the article pattern in src/partials/videos.html, beside North America 2Te6jityOd4."
+      "consent": true
+    },
+    {
+      "kind": "youtube",
+      "id": "zcYxbjVycsU",
+      "poster": "assets/video/posters/zcYxbjVycsU.jpg",
+      "title": "AfroBot Dallas, 2024. Classroom Build Day",
+      "caption": "AfroBot Dallas, 2024",
+      "subtitle": "Classroom Build Day",
+      "place": "usa",
+      "chapter": "dallas-film",
+      "year": "",
+      "consent": true
+    },
+    {
+      "kind": "youtube",
+      "id": "u_rHYhuPBwc",
+      "poster": "assets/video/posters/u_rHYhuPBwc.jpg",
+      "title": "AfroBot Dallas, 2024. Robots on the Practice Field",
+      "caption": "AfroBot Dallas, 2024",
+      "subtitle": "Robots on the Practice Field",
+      "place": "usa",
+      "chapter": "dallas-film",
+      "year": "",
+      "consent": true
     }
   ]
 }
