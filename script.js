@@ -413,9 +413,10 @@ document.querySelectorAll('.founder__photo').forEach(btn => {
 
 document.querySelectorAll('.work-gallery').forEach((gallery) => {
   const dialog = gallery.querySelector('.work-lightbox');
+  if (!dialog) return;
   const img = dialog.querySelector('img');
   const cap = dialog.querySelector('p');
-  gallery.querySelectorAll('.work-shot').forEach((shot) => {
+  gallery.querySelectorAll('button.work-shot').forEach((shot) => {
     shot.addEventListener('click', () => {
       img.src = shot.dataset.full;
       img.alt = shot.dataset.alt || '';
@@ -429,6 +430,45 @@ document.querySelectorAll('.work-gallery').forEach((gallery) => {
   });
   dialog.addEventListener('close', () => { img.removeAttribute('src'); });
 });
+
+(() => {
+  const clips = [...document.querySelectorAll('video.loopclip[data-ambient]')];
+  if (!clips.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  let scripted = false;
+  const run = (fn) => {
+    scripted = true;
+    try { fn(); } finally { scripted = false; }
+  };
+  clips.forEach((video) => {
+    video.controls = true;
+    video.addEventListener('play', () => { if (!scripted) video.dataset.user = '1'; });
+    video.addEventListener('pause', () => { if (!scripted) video.dataset.user = '1'; });
+  });
+  const ratios = new Map();
+  const choose = () => {
+    let best = null;
+    let bestRatio = 0;
+    for (const [video, ratio] of ratios) {
+      if (video.dataset.user === '1') continue;
+      if (ratio > bestRatio) { best = video; bestRatio = ratio; }
+    }
+    clips.forEach((video) => {
+      if (video.dataset.user === '1') return;
+      if (video === best && bestRatio >= 0.6) {
+        if (video.paused) run(() => { const pending = video.play(); if (pending) pending.catch(() => {}); });
+      } else if (!video.paused) {
+        run(() => video.pause());
+      }
+    });
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      ratios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+    });
+    choose();
+  }, { threshold: [0, 0.6, 1] });
+  clips.forEach((video) => io.observe(video));
+})();
 
 (() => {
   const access = [

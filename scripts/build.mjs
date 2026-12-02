@@ -24,13 +24,33 @@ function mediaLabel(item) {
   return item.year ? name + ', ' + item.year : name;
 }
 
+function matchesChapter(item, chapter) {
+  if (!chapter) return true;
+  if (item.chapter === chapter) return true;
+  return Array.isArray(item.chapters) && item.chapters.includes(chapter);
+}
+
+function shotImg(item) {
+  const width = item.thumbWidth || item.width;
+  const height = item.thumbHeight || item.height;
+  const src = item.thumb || item.src;
+  const img = '<img src="' + esc(src) + '" alt="' + esc(item.alt) + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async">';
+  if (!item.avif && !item.webp) return img;
+  const sizes = item.sizes || '(max-width: 800px) calc(100vw - 48px), (max-width: 1100px) calc(50vw - 36px), 380px';
+  const weight = item.thumbWidth || item.width;
+  let sources = '';
+  if (item.avif) sources += '<source type="image/avif" srcset="' + esc(item.avif) + ' ' + weight + 'w" sizes="' + esc(sizes) + '">';
+  if (item.webp) sources += '<source type="image/webp" srcset="' + esc(item.webp) + ' ' + weight + 'w" sizes="' + esc(sizes) + '">';
+  return '<picture>' + sources + img + '</picture>';
+}
+
 function galleryHtml(place, chapter) {
-  const photos = (media.photos || []).filter((item) => item.place === place && item.consent && (!chapter || item.chapter === chapter));
+  const photos = (media.photos || []).filter((item) => item.place === place && item.consent && matchesChapter(item, chapter));
   if (!photos.length) return chapter ? '' : '<p class="media-empty">' + esc(media.empty?.[place] || 'No photos of this place are on the site yet.') + '</p>';
   const shots = photos.map((item) => {
     const label = mediaLabel(item);
     return '<button type="button" class="work-shot" data-full="' + esc(item.src) + '" data-alt="' + esc(item.alt) + '" data-caption="' + esc(label) + '">'
-      + '<img src="' + esc(item.src) + '" alt="' + esc(item.alt) + '" width="' + item.width + '" height="' + item.height + '" loading="lazy" decoding="async">'
+      + shotImg(item)
       + '<span class="work-shot__cap">' + esc(label) + '</span></button>';
   }).join('\n');
   return '<div class="work-gallery">' + shots
@@ -38,18 +58,28 @@ function galleryHtml(place, chapter) {
 }
 
 function videoHtml(place, chapter) {
-  const clips = (media.videos || []).filter((item) => item.place === place && item.consent && (!chapter || item.chapter === chapter));
+  const clips = (media.videos || []).filter((item) => item.place === place && item.consent && matchesChapter(item, chapter));
   if (!clips.length) return '';
   return clips.map((item) => {
     const label = mediaLabel(item);
+    if (item.kind === 'ambient') {
+      const width = item.width || 1280;
+      const height = item.height || 720;
+      return '<figure><video class="loopclip" data-ambient controls muted loop playsinline preload="none" poster="' + esc(item.poster) + '" width="' + width + '" height="' + height + '">'
+        + '<source src="' + esc(item.src) + '" type="video/mp4"></video>'
+        + '<img class="clip-still" src="' + esc(item.poster) + '" alt="" width="' + width + '" height="' + height + '" loading="lazy" decoding="async">'
+        + '<figcaption>' + esc(label) + '</figcaption></figure>';
+    }
     if (item.kind === 'file') {
       return '<figure class="work-video"><video controls playsinline preload="metadata" poster="' + esc(item.poster) + '">'
         + '<source src="' + esc(item.src) + '" type="video/mp4"></video><figcaption>' + esc(label) + '</figcaption></figure>';
     }
+    // YouTube cards stay hidden until an id is set, so a pending Dallas film is not a broken embed.
+    if (!item.id) return '';
     return '<figure class="work-video"><div class="video-facade"><button type="button" class="video-play" data-video="' + esc(item.id) + '" aria-label="Play video: ' + esc(item.title) + '">'
       + '<img src="' + esc(item.poster) + '" alt="Preview image: ' + esc(item.title) + '" width="480" height="360" loading="lazy" decoding="async">'
       + '<span class="video-play__icon" aria-hidden="true"></span></button></div><figcaption>' + esc(label) + '</figcaption></figure>';
-  }).join('\n');
+  }).filter(Boolean).join('\n');
 }
 
 const orgJson = `<script type="application/ld+json">

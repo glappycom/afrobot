@@ -109,6 +109,9 @@ fieldset.f[aria-invalid="true"]{border-left:3px solid var(--danger);padding-left
 .clips video.loopclip,.clips img.clip-still{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%;display:block;background:#0E2747}
 .clips img.clip-still{display:none}
 .clips figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:var(--ink)}
+.clips--wide video.loopclip,.clips--wide img.clip-still{aspect-ratio:16/9;object-position:center}
+.work-shot picture{display:block;width:100%}
+.video-grid:empty{display:none}
 .steps a{color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy)}
 .inst-plan svg{width:100%;height:auto;display:block}
 .plan-map__stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin-top:24px}
