@@ -592,3 +592,36 @@ if (Q.get('hero') === 'photo') {
     if (img) { img.src = 'assets/photos/mckinney-build-day-2024.jpg?v=5'; img.width = 1000; img.height = 920; }
   }
 }
+
+// Homepage hero fallback when CSS view() timelines are unavailable.
+// No action clip is attached: nothing is fetched on slow connections or Save-Data.
+(() => {
+  const root = document.documentElement;
+  const hero = document.querySelector('.hero--reveal');
+  if (!hero) return;
+  if (root.classList.contains('hero-static') || Q.get('hero') === 'static' || Q.has('static')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let supportsView = false;
+  try { supportsView = CSS.supports('animation-timeline', 'view()'); } catch (err) { supportsView = false; }
+  if (supportsView) return;
+  root.classList.add('hero-scrub');
+  const figure = hero.querySelector('.hero__reveal');
+  const narrow = matchMedia('(max-width: 767px)');
+  let frame = 0;
+  const apply = () => {
+    frame = 0;
+    const vh = window.innerHeight || 1;
+    let p = 0;
+    if (narrow.matches && figure) {
+      const top = figure.getBoundingClientRect().top;
+      p = (vh * 0.7 - top) / (vh * 0.55);
+    } else {
+      p = window.scrollY / 96;
+    }
+    hero.style.setProperty('--hero-p', String(Math.min(1, Math.max(0, p))));
+  };
+  const onScroll = () => { if (!frame) frame = requestAnimationFrame(apply); };
+  apply();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+})();
